@@ -1,0 +1,54 @@
+-=<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- ERREUR 1 : la balise title manquait dans le head / l'onglet du navigateur affichait le nom du fichier au lieu du titre de la page -->
+<title>Pagne Chic | Sac en pagne wax</title>
+</head>
+<body>
+<a href="index.html"><img src="images/logo/logo.png" alt="Logo Pagne Chic"></a>
+<nav>
+<a href="index.html">Accueil</a> |
+<!-- ERREUR 2 : le lien Catalogue était fermé par <a> au lieu de </a> / le navigateur ouvrait un nouveau lien vide au lieu de fermer le premier, donc le menu était mal construit -->
+<a href="catalogue.html">Catalogue</a> |
+<a href="panier.html">Panier</a>
+</nav>
+<h1>Sac en pagne wax</h1>
+<!-- ERREUR 3 : le nom du fichier contenait un espace (sac pagne.jpg) au lieu de sac-pagne.jpg / le navigateur ne trouvait pas l'image et affichait une image cassée -->
+<!-- ERREUR 4 : le texte alt était vide / si l'image ne s'affichait pas, rien ne la décrivait, et un lecteur d'écran n'avait rien à lire -->
+<img src="images/produits/sac-pagne.jpg" alt="Sac en pagne wax rouge et or" width="400">
+<!-- ERREUR 5 : le prix était écrit avec des espaces normales / le prix pouvait être coupé en deux en fin de ligne, alors qu'il faut des &nbsp; -->
+<p>Prix : <strong>8&nbsp;500&nbsp;FCFA</strong></p>
+<!-- ERREUR 6 : le titre Caractéristiques était un h3 juste après le h1 / le niveau h2 était sauté dans la hiérarchie des titres -->
+<h2>Caractéristiques</h2>
+<ul>
+<!-- PAS D'ERREUR : la lettre x est correcte pour écrire des dimensions, rien n'oblige à utiliser le signe × -->
+<li>Dimensions : 35 x 28 cm</li>
+<!-- ERREUR 7 : l'exposant 2 était écrit en texte normal (m2) / le navigateur affichait m2 au lieu de m², il faut la balise sup -->
+<li>Surface de tissu : 0,5 m<sup>2</sup></li>
+<!-- PAS D'ERREUR : la sous-liste ul est bien placée à l'intérieur du li Couleurs disponibles, et elle est fermée avant la fin de ce li -->
+<li>Couleurs disponibles :
+<ul>
+<li>Rouge et or</li>
+<li>Bleu et blanc</li>
+</ul>
+</li>
+<!-- ERREUR 8 : la balise fermante était </il> au lieu de </li> / le navigateur ignorait cette balise inconnue et l'élément de liste restait ouvert -->
+<li>Poids : 400 g</li>
+</ul>
+<h2>Dans le colis</h2>
+<ol>
+<li>Le sac</li>
+<!-- ERREUR 9 : les balises strong et li étaient croisées (</li></strong>) / le navigateur corrigeait seul l'imbrication, mais le code était invalide -->
+<li>Une pochette <strong>offerte</strong></li>
+</ol>
+<!-- ERREUR 10 : le signe < était écrit tel quel dans le texte / un < peut être pris pour le début d'une balise, il faut écrire &lt; -->
+<p>Si vous achetez &lt; 3 sacs, la livraison est payante.</p>
+<!-- ERREUR 11 : l'adresse commençait par wa.me sans https:// / le navigateur la prenait pour un fichier local et affichait une erreur au clic -->
+<p><a href="https://wa.me/22890000000" target="_blank">Commander sur WhatsApp</a></p>
+<!-- ERREUR 12 : il manquait le guillemet fermant après l'adresse e-mail / le texte Nous écrire et la suite de la page étaient avalés par l'attribut href -->
+<p><a href="mailto:ventes@pagnechic.tg">Nous écrire</a></p>
+<!-- ERREUR 13 : il manquait le point-virgule dans &copy / le caractère n'était pas écrit correctement, il faut &copy; -->
+<p>&copy; 2026 Pagne Chic</p>
+</body>
+</html>
